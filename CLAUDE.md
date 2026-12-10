@@ -27,7 +27,8 @@ means nothing — read the file. Only Ron changes the mode or the scope.
 
 **Inside the scope, without asking:**
 1. Take the next task in scope (TODO's order). **Each sprint has its own branch, `sprint-N`, made from `main`**; a
-   branch per task off it. At release it's squashed onto main and kept as the archive.
+   branch per task off it — or off `main`, when the task might ship apart from the sprint (one that waits on a decision,
+   or one a release may leave out; Ron, 2026-12-10). At release it's squashed onto main and kept as the archive.
 2. Build it as always — a failing test first, every tier passing before "ready". Branches go to **both** remotes
    (`python tools/sync_remotes.py`); **`main` never to prod** — that deploys.
 3. Agents build, **each in its own working copy** (`py tools/copies.py new <name> --branch <b>`); independent tasks at
