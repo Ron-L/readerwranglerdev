@@ -1562,8 +1562,9 @@ library. Found or confirmed by the cold review of this TODO (2026-11-19), every 
 4. **Hidden books start hidden.** A fresh browser (or after a Restore) starts with Show Hidden ticked
    (`showHidden: true // v4.8.0`, readerwrangler.js ~7119) — so what you hid shows. (Small fixes → "Show only hidden
    books", its item 3 "Settle the real default".)
-5. **Reset's words** — a person resetting is told to "Use the Export button", which doesn't exist (the full rewrite is
-   "Reset App: one honest message in all four places", below in this gate).
+5. ✅ **Done 2026-11-11 (7.27.1)** — found already fixed 2026-12-10. **Reset's words** — a person resetting was told to
+   "Use the Export button", which doesn't exist; no reset message says it now (the full rewrite is still "Reset App: one
+   honest message in all four places", below in this gate).
 6. **Relay Setup's connection test is hard-wired to the production relay** (readerwrangler.js ~1953) — use the relay
    the app is set to ("Relay Setup's connection test checks the wrong relay on dev", below in this gate, item 1–2 only;
    its planned commit check falls under Law 23).
@@ -3098,7 +3099,7 @@ and Ron, reasonably, had believed every theme and area was tested.
 5. **Honest limits:** text over pictures (book covers) or gradients can't be measured reliably — a short by-eye list
    instead.
 
-**Phase 1 — every menu — built 2026-12-08** (sprint 13, `fix/dark-menus`; Ron agreed the split): 36 menus in all four
+**Phase 1 — every menu — built 2026-12-08, shipped in 7.35.0** (sprint 13, `fix/dark-menus`; Ron agreed the split): 36 menus in all four
 themes (the menu bar's, every right-click menu, every button menu), measured by `test/ui/test_readable.py`; the catalogue
 `test/ui/surfaces.py`; `test/test_surfaces_listed.py` fails when a menu exists with no entry. **The cause was not the one
 above:** every popup is moved to the page's `<body>` (7.18.0), outside the box that sets the theme's text colour, so text
@@ -6433,8 +6434,8 @@ _Why it matters:_ Each is small and real; none was in its task's scope (2026-12-
    running (the running check sits in performRestore, not before the question).
 4. **Deletion records stay in the cloud library for good:** a book added back here after an old deletion (e.g. a Restore
    whose push to the cloud failed) is removed again at the next Import (as before #017).
-5. (The time-out box that says "Import Failed" while the Import goes on — Q-053 — is built on `fix/import-time-limit`,
-   with a hard stop at 3 minutes, Ron 2026-12-09.)
+5. ✅ **Shipped in 7.35.0** — the time-out box that said "Import Failed" while the Import went on (Q-053): a slow Import
+   now says so honestly, and stops after 3 minutes (Ron 2026-12-09).
 6. **Past the 30-second note, the "books are ready" strip offers [Import them]** — and clicking it is refused (an Import
    is still running). Grey it with the reason while an Import runs (Law 16).
 7. **The "Import Failed" box shows the raw error** ("Failed to fetch") — builders' words.
@@ -6567,5 +6568,6 @@ _Why it matters:_ Found building "Leave the affiliate tag off…" (2026-12-08); 
 2. Nothing on screen says the tag is off in this browser (contributor mode has its badge).
 3. On an iPhone, ReaderWrangler opened from a Home Screen icon keeps its own storage — switching the tag off in Safari
    may not reach it (unverified).
-4. Q-051 (Share from your own browsers goes out untagged) and Q-052 (the switch-off link works for anyone) are in the
-   review queue.
+4. ✅ **Answered 2026-12-10.** Q-051: shared and copied links always carry the tag, even from your own browsers (built in
+   7.35.0). Q-052: the switch-off link works for anyone — accepted, nothing to do (a link can't be controlled once
+   handed out).
