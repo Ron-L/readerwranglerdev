@@ -196,6 +196,7 @@
     - [Animated drag-and-drop](#animated-drag-and-drop)
     - [Share a filtered, read-only copy of your library](#share-a-filtered-read-only-copy-of-your-library)
   - [📥 Backlog](#backlog)
+    - [Make the TODO page match TODO.md exactly: same sections, same order, dragging moves the task](#make-the-todo-page-match-todomd-exactly-same-sections-same-order-dragging-moves-the-task)
     - [Tests find what they click and type into by a hidden test name — never by the words on screen](#tests-find-what-they-click-and-type-into-by-a-hidden-test-name--never-by-the-words-on-screen)
     - ["Coming Soon" becomes "Planned" — what's planned, never when](#coming-soon-becomes-planned--whats-planned-never-when)
     - [The launch forecast for Monday grooming: the backlog report learns the review's buckets](#the-launch-forecast-for-monday-grooming-the-backlog-report-learns-the-reviews-buckets)
@@ -6346,6 +6347,39 @@ how a key could leak — "Lock the Cloud Sync Key in backups…").
 
 _New tasks wait here until they're sorted into place after each sprint (Ron, 2026-12-06 — the TODO re-review's shape;
 the section made 2026-12-08)._
+
+### Make the TODO page match TODO.md exactly: same sections, same order, dragging moves the task
+<!-- id 20261210-1805 -->
+
+_Why it matters:_ The TODO review page is meant to be a friendlier view of TODO.md, where dragging a task reorders it
+or moves it between sections. It isn't that today, and it confused Ron on 2026-12-10. **First thing at Monday's grooming
+(2026-12-22)** (Ron, 2026-12-10: "As the first thing for Monday"). Grooming places the Backlog, so this tool comes first.
+
+**How it works now** (`tools/todo_review.py`)
+1. Dragging on the page doesn't move anything in TODO.md. Applying the page's changes rewrites only each task's hidden
+   label line (`<!-- review #n | bucket=… | rank=… -->`); the task's text stays where it was.
+2. The page sorts by those labels, so its order and the file's order differ (in the file, the launch list's first tasks
+   carry places 72, 69, 108, 45, …).
+3. Even the sections differ. TODO.md's launch list has "The launch gate", "High priority" and "Polish"; the page has
+   four buckets that exist only as labels. So 58 tasks placed in "After launch" still sit inside TODO.md's launch list,
+   while TODO.md's own "After launch" section (about 36 tasks) isn't on the page.
+4. The page shows only the launch list's 131 tasks. About 78 tasks in TODO.md are missing: "After launch", Watching,
+   Someday and the Backlog.
+5. Why: the page was built for the one-time re-review, where labels were the cheapest record. Once the page and the
+   file became a living pair (Ron, 2026-12-10), the labels made more problems than they solved.
+
+**How it will work** (Ron, 2026-12-10)
+1. One structure: the page's sections are TODO.md's sections, in the same order.
+2. Dragging a task on the page and applying moves its text in TODO.md, into that section, at that place.
+3. Everything in TODO.md is on the page: every task, and each section's opening lines. Two things are left out: the
+   table of contents, and the file's opening instructions on how to write a task.
+4. The page adds what the file can't do: collapsing, Done boxes, notes.
+5. A test builds the page and fails if any task in TODO.md is missing from it. The rule is also stated at the top of
+   the tool.
+6. A one-time move puts each task where its label says it belongs, which settles the two "After launch" places.
+
+**Open question for the grooming:** after the move, do the bucket labels go? Claude recommends dropping them, since each
+section is then the bucket.
 
 ### Tests find what they click and type into by a hidden test name — never by the words on screen
 <!-- id 20261208-1708 -->
