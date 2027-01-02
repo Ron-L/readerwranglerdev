@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [7.41.0] - 2027-01-02
+
+### Running ReaderWrangler on your own computer
+- **Your own copy knows which code it runs.** A copy you serve yourself works out whether the folder holds
+  ReaderWrangler's released code or its development code, and picks the matching cloud server, bookmarklets and look.
+  Contributor mode no longer decides that.
+- **Contributor mode is now only about who is using it.** It turns on the developer checks and labels that browser's
+  usage statistics as a contributor's. The first time you open a copy of the development code, it asks once: "Set the
+  contributor mode flag in this browser?"
+- **Query parameters take everyday words.** In the ?name=value part of the address, true, on, yes or set turn a
+  setting on, and false, off, no or reset turn it off, in any capitals — for example ?contributor=true.
+
+### Under the hood
+- **Every usage statistic now says whether it came from real use or from testing**, including the ones the bookmarklet
+  sends from Amazon's page, so the numbers reflect actual readers. They stay anonymous and hold no book data; the
+  Security & Privacy page says what's kept.
+- **The bookmarklet doesn't guess.** If part of its menu can't load, it shows its "Failed to load" message with Retry
+  instead of carrying on.
+
 ## [7.40.0] - 2026-12-30
 
 ### Added

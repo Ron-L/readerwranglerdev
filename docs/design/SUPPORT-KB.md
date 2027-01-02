@@ -8,7 +8,10 @@ and page implies a question; (2) **real usage** — the working-session transcri
 **any support-shaped answer lands here (facts/fixes) or in WORKFLOW-PATTERNS.md (usage
 patterns) in the same breath as answering.** The Release Checklist backstops it._
 
-_**Up to date as of 2026-12-30 (through release 7.40.0)** — 7.40.0: §15 item 8 corrected and items 11–12 added (restoring from the
+_**Up to date as of 2027-01-02 (through release 7.41.0)** — 7.41.0 combed for "contributor", "code set", "query parameter",
+"usage count", "GoatCounter", "DEV LOCAL", "Failed to load": §14's self-hosting answer (the code set from the folder's remotes,
+DEV LOCAL) came with the build; the privacy answer says counts are labelled; §19 gained the bookmarklet's "Failed to load"
+row. 7.40.0: §15 item 8 corrected and items 11–12 added (restoring from the
 cloud, the hold after an empty start, the key brought back) with its build. 7.39.0 combed for "logo", "icon", "install",
 "home screen": one answer added to the phone section (an installed icon showing the old logo). 7.38.1 combed for "theme", "badge", "cover", "phone",
 "shadow": the badges line (faded covers keep their titles) and the themes row (the phone) updated. 7.38.0 combed for "backup", "incomplete", "Restore", "couldn't load", "Something went wrong", "Save, reset and restore", "reset page", "Emergency Reset", "folders couldn't be read", STORE-01, STORE-14, "saved in this browser", "theme", "Check the cloud", "pair", "re-pair": §15 items 2 (a backup carries the view settings; Restore uses them only with no books — it said they weren't in a backup) and 7 (Save Backup works at any moment — the "isn't loaded" refusal is gone) rewritten, item 9's reset page updated, item 10 added (a backup named "(incomplete)"); §19: the report answer (no Reset App on the "Something went wrong" screen), the problem box's "don't save a backup" (retired) and the slow-load row corrected; rows added for the "couldn't load" and "Something went wrong" screens, the still-can't-start and couldn't-save lines, the "Your folders couldn't be loaded" window (STORE-01/STORE-14), a Restore whose cloud send failed, and the themes; §17: the phone's Check the cloud fix. Nothing quoted "re-pair" or the phone's reset message. WORKFLOW-PATTERNS.md combed for the same: nothing to change.
@@ -143,7 +146,8 @@ you make via the bookmarklet from any product page — print editions included.
 **Do you track what I do?** (7.33.3) No — only anonymous counts (GoatCounter: no cookies, no personal data, no book
 data): page views, and how often things happen — imports, backups, a fetch finishing or Amazon's side changing, and
 three steps of getting set up (the Welcome screen seen, the bookmarklet's menu opened for the first time, the first
-import), each counted once per browser with a small "already counted" note. The Security & Privacy page says it all;
+import), each counted once per browser with a small "already counted" note. Since 7.41.0 each count also says whether it came
+from real use or from testing by someone working on ReaderWrangler — still nothing about you. The Security & Privacy page says it all;
 the full list is the table of counted events in `docs/reference/SECURITY.md` §7 (a test keeps it complete).
 
 ## 2. Getting started
@@ -1134,6 +1138,7 @@ record and in the copy) and has no **Turn off this banner**.
 | "I reset the app — is my copy in the cloud safe?" (7.27.1) | The reset itself doesn't change it, and nothing is sent while the library is empty. But once books are back (for example via File → Import from Relay, which brings books without folders), your first change sends the reduced library and replaces the organization in your cloud library | Restore your backup file **before** changing anything after a reset (File → Restore Backup…) |
 | "How do I save a backup before I reset?" (7.29.0) | The Reset App box (Tools → Reset App) has a **Save Backup…** button right in its tip — the same save as File → Save Backup; the box stays open while it saves, and a cancelled save resets nothing | Press **Save Backup…**, then **Reset App** (or Cancel) |
 | Bookmarklet fetches the wrong library / mismatch warning | Bookmarklet carries older credentials than the app | Recreate the bookmarklet from Relay Setup |
+| The bookmarklet shows "Failed to load …" with "Please check your internet connection and try again." (7.41.0) | A part of the bookmarklet didn't download from ReaderWrangler's site. Since 7.41.0 this also happens when its shared rules file (which says which cloud server to send to) doesn't arrive — it stops instead of guessing, so nothing is sent anywhere | **Retry**; if it keeps failing, check the connection or try again later (the site may be briefly unreachable) |
 | Import from Relay says "Nothing is on the relay for these credentials yet" (7.26.0) | Either nothing has been sent yet, or the app and the bookmarklet use different credentials — the Relay can't tell the two apart (a mistyped Channel ID is simply an empty channel) | New: on the Amazon library page, bookmarklet → **Download Library** (then **Download Collections**), then Import. Already sent: File → Relay Setup — check the credentials, then update the bookmarklet |
 
 ## 20. A suggested way to organize (one of many)

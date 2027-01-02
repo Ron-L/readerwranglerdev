@@ -2,8 +2,6 @@
 
 - [TODO](#todo)
   - [Current sprint](#current-sprint)
-    - [The code set decides the cloud server, the bookmarklets and the look — not contributor mode](#the-code-set-decides-the-cloud-server-the-bookmarklets-and-the-look--not-contributor-mode)
-    - [Every count says who and which copy: real use or a contributor, production or dev](#every-count-says-who-and-which-copy-real-use-or-a-contributor-production-or-dev)
   - [Before launch](#before-launch)
     - [Restore folders before the books: the library check keeps entries for books not here yet](#restore-folders-before-the-books-the-library-check-keeps-entries-for-books-not-here-yet)
     - [Keep your tabs and browsers in step: catch up quietly, never overwrite newer changes](#keep-your-tabs-and-browsers-in-step-catch-up-quietly-never-overwrite-newer-changes)
@@ -252,78 +250,6 @@ then down the list: Current sprint, then Before launch, then Before launch, if i
 shows it (Ron, 2026-11-10: the table of contents is how the order is read, so the tasks themselves sit in that
 order; a separate "order of work" list drifted). To change the order, move the task — on the TODO page
 (`tools/todo_editor.py`) or here.
-
-### The code set decides the cloud server, the bookmarklets and the look — not contributor mode
-<!-- id 20261231-1640 -->
-
-_Why it matters:_ On a local copy, contributor mode secretly decides three things that belong to which code set it runs —
-the dev cloud server, the LOCAL / DEV / PROD bookmarklets on offer, and the orange "DEV LOCAL" look (since 7.21.0, when
-contributor was the only switch that could keep Ron's copy on the dev server). Separating "who" (contributor) from
-"which code set" (prod or dev) is what lets every count say both — "Every count says who and which copy…", right after
-this task, reads this task's answer.
-
-**Decided** (Ron, 2026-12-31 — plan: docs/design/plans/sprint-16/plan-counts.md, built first of its two tasks):
-1. **Which code set:** readerwrangler.com → prod; the dev site → dev; a local server → **dev if its folder has a remote
-   pointing at the readerwranglerdev repo, else prod** (a contributor's code is always some version of dev; a private
-   user's copy has only the readerwrangler repo).
-2. **How a page learns it:** every page includes `codeset.js` first. The committed file says "no answer — the address
-   decides" (what readerwrangler.com and the dev site serve; both repos hold identical files); on a local server
-   **serve.py answers that address itself** with one line (`window._RW_CODESET = "dev";`), worked out at start-up from
-   the folder's git remotes and printed in its window — nothing to set or remember.
-3. **The copies of the code the test agents build in** (`tools/copies.py`, in `ReaderWrangler-copies\`) have only this
-   folder as their remote, so copies.py gives each copy the dev remote too.
-4. **The cloud server, the bookmarklets offered and the look follow the code set** (readerwrangler.js:224, mobile.js:46;
-   readerwrangler.js ~6531, ~12705, ~12731; environment.js:49) — no longer contributor mode. Ron's folder has the dev repo
-   connected, so it behaves exactly as today.
-5. **Contributor keeps only "who":** the developer aids (self-check pop-ups, console warning, error banner) and, in the
-   next task, the labels.
-6. Tests first: serve.py answers `codeset.js` from the remotes (a dev remote → dev, none → prod); readerwrangler.com, the
-   dev site, a dev folder and a private user's folder each pick the right cloud server, bookmarklets and look whatever
-   the contributor flag says; the 5 screen-test files that turn contributor mode on to get the dev server move to the
-   code set.
-
-**Linked from** (Ron, 2026-12-30: every link runs both ways): "Every count says who and which copy…" — it reads this
-task's code set to label every count.
-
-### Every count says who and which copy: real use or a contributor, production or dev
-<!-- id 20261230-1925 -->
-
-_Why it matters:_ The usage counts are how we see real people — the first stranger (2026-12-30) showed up only through
-them. But 20 counts the bookmarklet's scripts send on Amazon's page carry no label at all ("library-fetcher-completed",
-"fetch-delisted", the wishlist, series and author counts, the fetch phases), so Ron's fetches and strangers' look the same;
-GoatCounter's address filter misses Ron whenever his address changes (a VPN left on). And the app's `dev-` label mixes two
-questions: a real person on the dev site is hidden as testing, and Ron on production counts as a stranger.
-
-**Decided** (Ron, 2026-12-30 and 2026-12-31 — plan: docs/design/plans/sprint-16/plan-counts.md; built right after "The
-code set decides the cloud server, the bookmarklets and the look…", whose code set it reads):
-1. **Who = only the contributor flag** (`readerwrangler-contributor`), set by `?contributor=on` / `=off` in the address —
-   now **saved on every site**. Off a local copy it changes only the labels; the developer aids and **the test query
-   parameters stay local-only** (a test query parameter wrote over Ron's folders on 12-27).
-2. **Four labels, decided in one small shared file** (included by every page, loaded by the menu before the fetchers —
-   never environment.js on Amazon's page, which changes a page's title and icons): `prod-` / `dev-` for a real person on
-   the prod / dev code set, `contributor-prod-` / `contributor-dev-` for a contributor; `unlabeled-` for a script somehow
-   run without the menu. The relay worker's own counts stay `prod-` / `dev-` by which server (it can't know who).
-3. **On Amazon's page:** which code set comes from the bookmarklet's link, read on each click, never stored (PROD →
-   prod; DEV and LOCAL → dev); contributor from amazon.com's own Local storage — the menu moves `?contributor=on` / `=off`
-   from an Amazon page's address into it and removes it from the address (no reload). One counting function replaces the
-   20 hand-written count lines (library 11, wishlist 7, series 1, author 1); the menu's "first open" uses it too.
-4. **The nudge** (Ron: "Option 1 please"), the last step: where a contributor goes first in a new browser or profile —
-   the app on a local server with the dev code set, and the menu started from a LOCAL or DEV bookmarklet — a missing flag
-   is asked about once: *"This copy runs development code. Set the contributor mode flag in this browser?"* **[Set flag]
-   [Not me]**; [Set flag]'s tooltip: *"The flag puts "contributor-" in front of the usage counts this browser sends, so
-   we can tell a contributor's use from real users'."*; [Not me] is remembered in that browser. Words into GLOSSARY.md as
-   Ron's when built.
-5. **Documents:** SECURITY.md (the labels; the counts before this release mixed; a third note on amazon.com,
-   contributors only); the Security & Privacy page, in Ron's words: *"…and, only if you turn on contributor mode, a note
-   saying so."*; CONTRIBUTING.md. In GoatCounter, filter real use with `/event/prod-` (plain `prod-` also catches
-   `contributor-prod-`).
-6. **Not covered, on purpose:** Ron testing as a stranger on production in a fresh profile counts as real use (`prod-`).
-7. **After it ships, Ron:** `?contributor=on` once on readerwrangler.com, the dev site, and an Amazon page in each browser
-   he fetches from (then click the bookmarklet) — the nudge covers his local app and LOCAL / DEV menus.
-
-**Linked from** (Ron, 2026-12-30: every link runs both ways): "The code set decides the cloud server, the bookmarklets
-and the look…" — this task reads its code set; "Cloud Sync: rename Relay…" (#047) — its contributor-mark sub-task was
-dropped: this task's Amazon-page switch does the job, so no bookmarklet link changes for it.
 
 ## Before launch
 
@@ -685,7 +611,8 @@ this task's place at the grooming alongside "Outside code libraries" (#060).
 without asking" (#023), "What can reach production…" (#027), "The Security & Privacy page made specific…" (#058) —
 changing the bookmarklet link makes every user drag a new one, so these go in one release. This task's part: the release
 that asks everyone to drag a new bookmarklet. (A contributor-mark sub-task, added 2026-12-30, was dropped the next day:
-"Every count says who and which copy…" sets the contributor flag on Amazon's page by an address switch instead.)
+"Every count says who and which copy" (done in 7.41.0) sets the contributor flag on Amazon's page by a query parameter
+instead.)
 
 **Also in the rename (Ron, 2026-12-24):** the Cloud Sync indicator's radio-tower icon (`icons/sync-tower-*.svg`) becomes
 a cloud — the tower pictures "Relay", the word this task retires; with the Import tray and the Backup floppy disk it
