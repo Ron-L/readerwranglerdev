@@ -527,23 +527,13 @@ def _toast(level):
 
     def open_it(app, ctx):
         # 2027-01-02 (READ-012): a note holds 1.5 s (a warning 4 s), then glides away — under a full run's load measuring
-        # took longer and the note was gone. So the note is HELD while it's measured: while the logger shows it, timers
-        # of a second or more (the note's own — hold, glide, the status bar's fade — started in that same call) are kept
-        # aside instead of started; release_toast (its `after`) starts them at once, so the note goes before the next
-        # surface. Nothing else in the page is touched. Too few held → the note's timing changed: said, loudly.
-        held = app.page.evaluate("""([lv, code]) => {
-            const real = window.setTimeout, held = [];
-            window.setTimeout = function (fn, ms, ...a) {
-                if (typeof ms === 'number' && ms >= 1000) { held.push([fn, a]); return 0; }
-                return real.call(window, fn, ms, ...a);
-            };
-            try { rwLog.log(lv, code, 'A test note: how this kind of message looks', null,
-                            { test: true, toast: { x: 700, y: 400 } }); }
-            finally { window.setTimeout = real; }
-            window.__rwHeldToastTimers = held;
-            return held.length; }""", [level, code])
-        if held < 2:
-            raise AssertionError(f"the {level} note's timers weren't held ({held}) — the note's timing changed")
+        # took longer and the note was gone. So the note is HELD while it's measured, by the app's own test-only switch
+        # (rw.App.hold_notes → readerwrangler.js showToast); release_toast (its `after`) lets it leave at once.
+        app.hold_notes()
+        app.page.evaluate("([lv, code]) => rwLog.log(lv, code, 'A test note: how this kind of message looks', null, "
+                          "{ test: true, toast: { x: 700, y: 400 } })", [level, code])
+        if app.notes_held() != 1:
+            raise AssertionError(f"the {level} note wasn't held — the app's note hold (showToast) changed")
         t = app.page.locator(".clipboard-toast:not(.animating)").filter(has_text="A test note").last
         t.wait_for(state="visible")
         return t
@@ -551,9 +541,8 @@ def _toast(level):
 
 
 def release_toast(app, ctx):
-    """A held note's timers started now, in order (glide, hide, the status bar's fade) — the note goes (_toast)."""
-    app.page.evaluate("() => { const h = window.__rwHeldToastTimers || []; window.__rwHeldToastTimers = [];"
-                      " h.forEach(([fn, a]) => setTimeout(fn, 0, ...a)); }")
+    """The held note leaves now (_toast; rw.App.release_notes)."""
+    app.release_notes()
 
 
 # (Ron's third look, 2026-12-27: "several of the screen shots are when the log is still loading") — a site page whose own
