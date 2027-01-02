@@ -47,7 +47,7 @@ by which server — it can't know who).
 2. **Contributor keeps only "who":** the developer aids (self-check pop-ups, the console warning, the error banner —
    readerwrangler.html:361, readerwrangler.js:1126, logkit-settings.js:44, storage.js:350) and the labels.
 3. **The switch is saved on every site** (readerwrangler.html:277 `localOnly` goes). Off a local server it changes only
-   the labels; the developer aids and **the test switches stay local-only** (a test switch wrote over your folders on
+   the labels; the developer aids and **the test query parameters stay local-only** (a test query parameter wrote over your folders on
    12-27 — never on readerwrangler.com).
 4. **The counts:** the app's `trackEvent` takes its label from the shared file; on Amazon's page one counting function
    (from the shared file, via the menu) replaces the 20 hand-written count lines (library 11, wishlist 7, series 1,

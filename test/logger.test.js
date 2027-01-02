@@ -387,7 +387,7 @@ test('LOG-034', 'diagnosticsText: a header (time, the caller\'s lines, the switc
     const lines = text.split('\n');
     assert.ok(lines[0].startsWith('ReaderWrangler diagnostics — '), lines[0]);
     assert.ok(text.includes('Desktop app 7.26.0-alpha.27 (page 7.25.1)'), 'the caller\'s header line');
-    assert.ok(text.includes('Switches: error banner on, extra detail off'), 'the switches');
+    assert.ok(text.includes('Settings: error banner on, extra detail off'), 'the settings line');
     const first = lines.findIndex(l => l.includes('info · BOOT · first')), second = lines.findIndex(l => l.includes('PREF-02 · second'));
     assert.ok(first > 0 && second > first, 'oldest first');
     assert.ok(lines[second + 1].includes('"error":"quota"'), 'the details on the next line: ' + lines[second + 1]);
@@ -682,7 +682,7 @@ test('LOG-047', 'a switch\'s default comes from the host (switchDefaults), asked
     assert.deepStrictEqual(detail.log.switches(), { errorBanner: false, logDetail: true }, 'a plain true or false works too');
     detail.log.log('debug', 'STORE', 'detail');
     assert.ok(detail.log.entries().some(e => e.level === 'debug'), 'and acts like the switch itself');
-    assert.ok(detail.log.diagnosticsText([]).includes('Switches: error banner off, extra detail on'), 'the report says what applies');
+    assert.ok(detail.log.diagnosticsText([]).includes('Settings: error banner off, extra detail on'), 'the report says what applies');
     assert.strictEqual(alertWorld().log.switches().errorBanner, false, 'no default given: off, as before');
 });
 

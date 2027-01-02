@@ -297,8 +297,8 @@ questions: a real person on the dev site is hidden as testing, and Ron on produc
 **Decided** (Ron, 2026-12-30 and 2026-12-31 — plan: docs/design/plans/sprint-16/plan-counts.md; built right after "The
 code set decides the cloud server, the bookmarklets and the look…", whose code set it reads):
 1. **Who = only the contributor flag** (`readerwrangler-contributor`), set by `?contributor=on` / `=off` in the address —
-   now **saved on every site**. Off a local copy it changes only the labels; the developer aids and **the test switches
-   stay local-only** (a test switch wrote over Ron's folders on 12-27).
+   now **saved on every site**. Off a local copy it changes only the labels; the developer aids and **the test query
+   parameters stay local-only** (a test query parameter wrote over Ron's folders on 12-27).
 2. **Four labels, decided in one small shared file** (included by every page, loaded by the menu before the fetchers —
    never environment.js on Amazon's page, which changes a page's title and icons): `prod-` / `dev-` for a real person on
    the prod / dev code set, `contributor-prod-` / `contributor-dev-` for a contributor; `unlabeled-` for a script somehow

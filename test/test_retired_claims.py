@@ -117,6 +117,9 @@ RETIRED_CLAIMS = [
     # 2027-01-01 (Ron: "teach true/false, not on/off") - the DEV LOCAL mark's tip, its last sentence
     (r"To clear the flag, open the app once with \?contributor=off", "say 'To turn the flag off, open the app once with "
                                                                     "?contributor=false.' (Ron, 2027-01-01)"),
+    # Ron, 2027-01-02: words people see use the standard terms — a query parameter, not a "switch"
+    (r"the save check, the test switches", "say 'the test query parameters' (Ron, 2027-01-02)"),
+    (r"Switches: error banner", "the Diagnostics line says 'Settings: error banner … extra detail …' (Ron, 2027-01-02)"),
 ]
 
 
