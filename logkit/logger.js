@@ -296,7 +296,7 @@ function createLogger(opts = {}) {
             const top = Array.isArray(first) && first.length ? [...first.flatMap(entryLines), ''] : [];
             const lines = [...top, `${product} diagnostics — ${new Date(now()).toISOString()}`, ...(headerLines || []),
                 `Browser: ${browser}`,
-                `Switches: error banner ${isOn('errorBanner') ? 'on' : 'off'}, extra detail ${isOn('logDetail') ? 'on' : 'off'}`,
+                `Settings: error banner ${isOn('errorBanner') ? 'on' : 'off'}, extra detail ${isOn('logDetail') ? 'on' : 'off'}`,
                 `${entries.length} entr${entries.length === 1 ? 'y' : 'ies'} kept`, ''];
             for (const e of entries) lines.push(...entryLines(e));
             return lines.join('\n');

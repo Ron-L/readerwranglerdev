@@ -21,7 +21,7 @@ Current sprint; build plan: `plans/sprint-16/plan-counts.md`). Both are built fo
    (2026-12-30) was seen only through them. Counts that mix Ron's testing with real use can't tell us that.
 2. **Developer aids only for developers.** Self-check pop-ups, console warnings and the error banner help a contributor
    and would only confuse a real person.
-3. **Safety.** The test switches (which can write test data over a library — 2026-12-27) run only for a contributor, and
+3. **Safety.** The test query parameters (which can write test data over a library — 2026-12-27) run only for a contributor, and
    only on a local copy.
 
 ## 1. The two questions
@@ -102,8 +102,8 @@ before it ships). The scripts never talk to the app's server; they talk to Amazo
   `?contributor=true` from the Amazon page's address at the click, saves it in amazon.com's Local storage, and removes it
   from the address. (Amazon keeps such an addition in the address — Ron tried it, 2026-12-31.)
 - **What it changes:** off a local server, only the count labels. On a local server, also the developer aids
-  (self-check pop-ups, the console warning, the error banner). **The test switches stay local-only** whatever the flag
-  says: a test switch wrote over Ron's folders on 2026-12-27; it must never be able to run on readerwrangler.com.
+  (self-check pop-ups, the console warning, the error banner). **The test query parameters stay local-only** whatever the flag
+  says: a test query parameter wrote over Ron's folders on 2026-12-27; it must never be able to run on readerwrangler.com.
 - **The nudge** — so nobody has to remember the flag in a new browser or profile: where a contributor goes first (the app
   on a local server with the dev code set; the menu started from a LOCAL or DEV bookmarklet), a missing flag is asked
   about once: *"This copy runs development code. Set the contributor mode flag in this browser?"* **[Set flag] [Not
