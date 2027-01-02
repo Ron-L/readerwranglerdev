@@ -38,4 +38,22 @@ with App() as app:
         check(surfaces.side_evidence(ctx, "SIDE-001 none open") == [], "with no second browser open: no evidence, no error")
     test("SIDE-001", "a step that fails in a second browser leaves that browser's screenshot and its last console lines",
          evidence_from_the_failing_browser)
+
+    # 2027-01-02 (READ-012, Ron: "Fix it first"): an error note holds 1.5 s, then glides away; under a full run's load
+    # measuring it took longer, and the note was gone. The readability test now holds a note still while it's measured.
+    def a_note_held_while_measured():
+        for level in ("info", "warning", "error"):
+            s = surfaces.BY_NAME[{"info": "a note (toast)", "warning": "a warning note (toast)",
+                                  "error": "an error note (toast)"}[level]]
+            t = s.open_fn(app, ctx)
+            app.page.wait_for_timeout(5000)     # timed on purpose: longer than any note's hold (4 s) + its glide (1 s)
+            check(t.is_visible(), f"the {level} note is still there after 5 s, held while measured")
+            check(s.after is not None, f"the {level} note has a release step")
+            s.after(app, ctx)
+            gone = app.page.locator(".clipboard-toast").filter(has_text="A test note")
+            gone.first.wait_for(state="hidden", timeout=5000)
+            check(app.page.evaluate("() => (window.__rwHeldToastTimers || []).length") == 0,
+                  f"the {level} note's held timers were all released")
+    test("SIDE-002", "a note (toast) the readability test measures is held still until it's measured, then let go",
+         a_note_held_while_measured)
 done()
