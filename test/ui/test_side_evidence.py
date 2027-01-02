@@ -52,7 +52,7 @@ with App() as app:
             s.after(app, ctx)
             gone = app.page.locator(".clipboard-toast").filter(has_text="A test note")
             gone.first.wait_for(state="hidden", timeout=5000)
-            check(app.page.evaluate("() => (window.__rwHeldToastTimers || []).length") == 0,
+            check(app.notes_held() == 0,
                   f"the {level} note's held timers were all released")
     test("SIDE-002", "a note (toast) the readability test measures is held still until it's measured, then let go",
          a_note_held_while_measured)

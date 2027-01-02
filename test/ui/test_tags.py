@@ -29,12 +29,15 @@ def toast_says(app, words):
     # refuses a toast that is covered (e.g. under the dialog) or has no size — seen(), not hover(): since 7.31.0 a toast
     # lets clicks through, and the browser's "what's under the pointer" skips it
     app.seen(toast)
-    return toast.inner_text()
+    words_seen = toast.inner_text()
+    check(app.release_notes() == 1, f"the note {words!r} wasn't held while it was looked at")
+    return words_seen
 
 
 def create_tag(app, name):
     box = app.page.get_by_placeholder("Create new tag...")
     box.fill(name)
+    app.hold_notes()     # 2027-01-02: the note held until toast_says has looked at it (it holds 1.5 s)
     box.press("Enter")
     toast_says(app, f'Created tag "{name}"')
 
@@ -60,6 +63,7 @@ with App() as app:
     def delete_one():
         create_tag(app, "Delete Me")
         app.click_reachable(row(app, "Delete Me").get_by_title("Delete", exact=True))
+        app.hold_notes()
         confirm(app, "Delete Tag")
         words = toast_says(app, 'Deleted tag "Delete Me"')
         check(row(app, "Delete Me").count() == 0, f"the tag is still listed after the delete (toast: {words!r})")
@@ -71,6 +75,7 @@ with App() as app:
         for name in ("First Of Two", "Second Of Two"):
             app.click_reachable(row(app, name).locator("input[type=checkbox]"))
         app.click_reachable(page.get_by_title("Delete 2 selected", exact=True))
+        app.hold_notes()
         confirm(app, "Delete Tags")
         words = toast_says(app, "Deleted 2 tags")
         left = [n for n in ("First Of Two", "Second Of Two") if row(app, n).count()]

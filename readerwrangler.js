@@ -168,7 +168,7 @@
         // ONE number, so the hint shows one — the old hint's comma invited a list the box silently refused (TODO "A one-day
         // truth-and-safety release…" item 19; test_retired_claims.py). "Set numbers…" takes a list and says so itself.
         const POSITION_HINT = 'e.g., 3 or 2.5';
-        const ORGANIZER_VERSION = "7.41.0-alpha.13";  // Build version for this file
+        const ORGANIZER_VERSION = "7.41.0-alpha.14";  // Build version for this file
         // 7.40.0 (TODO #044 "Restore from Cloud Sync") - the words of a restore from the cloud library that aren't the
         // Restore question's (those are backupCheck.js RESTORE_WORDS.cloud): its windows, its menu item's hint, its refusals.
         // GLOSSARY.md lists them. "Relay" stays on screen until the Cloud Sync rename (its list has these).
@@ -3451,14 +3451,29 @@
                 const later = (ms, fn) => toastTimersRef.current.push(setTimeout(fn, ms));
                 toastTimersRef.current = [];
                 // 7.30.0-alpha.3 (ONE-TABLE.md §6 item 6) - a warning stays where it appeared ~4 s (others 1.5 s), so it's read
-                const hold = TOAST_HOLD_MS[level] || TOAST_HOLD_MS.info;
-                later(hold, () => setToastAnimating(true));            // wait, then animate to the status bar
-                later(hold + 1000, () => {                             // the animation's 1 s
-                    setToastVisible(false);
-                    setToastAnimating(false);
-                    setFooterClipboardVisible(true);
-                });
-                later(hold + 11000, () => setFooterClipboardVisible(false));  // fade out the status bar's copy after 10 seconds
+                const startLeaving = (hold) => {
+                    later(hold, () => setToastAnimating(true));            // wait, then animate to the status bar
+                    later(hold + 1000, () => {                             // the animation's 1 s
+                        setToastVisible(false);
+                        setToastAnimating(false);
+                        setFooterClipboardVisible(true);
+                    });
+                    later(hold + 11000, () => setFooterClipboardVisible(false));  // fade out the status bar's copy after 10 s
+                };
+                // 7.41.0 - TEST ONLY (like window._rwImportStopMs): a screen test that must look at a note sets
+                // window._rwHoldNotes = true first — the note then stays where it appeared until the test calls
+                // window._rwReleaseNotes(), which lets it leave at once (2027-01-02: READ-012 found a note gone before it was
+                // measured — a busy PC outran the 1.5 s hold). Only the newest note is held: it replaces an older one anyway.
+                if (window._rwHoldNotes === true) window._rwHeldNotes = [startLeaving];
+                else startLeaving(TOAST_HOLD_MS[level] || TOAST_HOLD_MS.info);
+            };
+            // (the release, defined once: each held note leaves now — its glide, then the status bar's copy)
+            window._rwReleaseNotes = () => {
+                const held = window._rwHeldNotes || [];
+                window._rwHeldNotes = [];
+                window._rwHoldNotes = false;
+                held.forEach(leave => leave(0));
+                return held.length;
             };
             // How long a toast stays where it appeared, by its level (the look: .clipboard-toast.error / .warning)
             const TOAST_HOLD_MS = { info: 1500, warning: 4000, error: 1500 };

@@ -722,6 +722,21 @@ class App:
             raise AssertionError(f"the page's reading never settled within {LIMIT_S} s (it was still changing)")
         return got["value"]
 
+    # Holding a note still while a test looks at it (2027-01-02 — READ-012: a note holds 1.5 s, and a busy PC measured it
+    # after it had gone). The app's own test-only switch (readerwrangler.js showToast: window._rwHoldNotes /
+    # _rwReleaseNotes): hold BEFORE the gesture that shows the note, release after looking — the note then leaves at once.
+    def hold_notes(self, page=None):
+        (page or self.page).evaluate("() => { window._rwHoldNotes = true; window._rwHeldNotes = []; }")
+
+    def release_notes(self, page=None):
+        """Lets the held note leave now; returns how many were held (0: nothing was — the check after says so)."""
+        return (page or self.page).evaluate(
+            "() => typeof window._rwReleaseNotes === 'function' ? window._rwReleaseNotes() : -1")
+
+    def notes_held(self, page=None):
+        """How many notes are being held right now (1 once a note appeared while holding)."""
+        return (page or self.page).evaluate("() => (window._rwHeldNotes || []).length")
+
     def toast(self, *words):
         """The toast's words — waiting (LIMIT_MS) for a toast holding every one of `words` (an earlier toast may still be
         up); if none comes, whatever toast is up ("" for none): no such toast is an answer too, said by the check after."""

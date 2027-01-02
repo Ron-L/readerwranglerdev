@@ -1273,8 +1273,13 @@ with (contextlib.nullcontext(types.SimpleNamespace(page=None)) if LIST_CELLS els
                 page.keyboard.press(f"Control+{k}")
                 t = page.locator(".clipboard-toast").first
                 t.wait_for(state="visible", timeout=LIMIT_MS)
-                text = t.inner_text().strip()
-                look = app.amber_look() if warning else t.evaluate(TOAST_JS)
+                # 2027-01-02: the words and the look read in ONE step in the page — an ordinary note holds only 1.5 s,
+                # and this test times that hold (app.held, below), so it can't be held still; one read leaves no gap
+                got = page.wait_for_function(f"""() => {{ const el = document.querySelector('.clipboard-toast');
+                    return el && el.innerText.trim() ? {{ text: el.innerText.trim(), look: ({TOAST_JS})(el) }} : null; }}""",
+                                             timeout=LIMIT_MS).json_value()
+                text = got["text"]
+                look = app.amber_look() if warning else got["look"]
                 if warning:
                     check("warning" in look["cls"] and look["bg"] == look["amber"],
                           f"a warning toast should be amber — its class {look['cls']!r}, background {look['bg']} "
@@ -1464,6 +1469,7 @@ with (contextlib.nullcontext(types.SimpleNamespace(page=None)) if LIST_CELLS els
             cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
             # A message laid right over the item, through the app's one toast routine (a planted test message — a warning,
             # so it's held 4 s; the toast's top sits 40 px above the y it's given)
+            app.hold_notes()     # 2027-01-02: held while it's measured (a warning holds 4 s; a busy PC can outrun it)
             page.evaluate("""p => window.rwLog.log('warning', 'UI-07', 'A test message laid over a menu item', null,
                                                    { test: true, toast: { x: p.x, y: p.y } })""", {"x": cx, "y": cy + 20})
             toast = page.locator(".clipboard-toast", has_text="A test message laid over a menu item").first
@@ -1484,6 +1490,7 @@ with (contextlib.nullcontext(types.SimpleNamespace(page=None)) if LIST_CELLS els
             check(t["x"] < cx < t["x"] + t["width"] and t["y"] < cy < t["y"] + t["height"],
                   f"the message {t} doesn't cover the middle of Cut ({cx:.0f}, {cy:.0f}) — the test proves nothing")
             mark()
+            check(app.release_notes() == 1, "the message wasn't held while it was measured")
             try:
                 app.click_reachable(row)        # the real pointer, at the item's middle — under the message
             except App.Unreachable as e:
