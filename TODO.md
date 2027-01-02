@@ -6676,6 +6676,9 @@ test (what the click waits on under load), not another rerun.
 it once, so the stall is Playwright's "stable" wait (the page's animation frames, under the test's clock and load —
 likeliest, not proven). The test now checks the button is shown and enabled, then clicks without that wait; the save's
 outcome is still checked in full. A failure after this → the open_broken_app clock itself.
+**A different failure, fixed 2027-01-02:** EMERG-014 and EMERG-017 failed with "Route is already handled!" (three
+times in two runs) — a stand-in answer (codeset.js, since the code-set task) reaching a page the test had already closed,
+reported at the next page. The stand-in answers now leave a vanished page alone (rw.answer_route; ROUTE-001/002).
 
 ### Tool tests that failed once each under load: RUN-047 (a lock freed late), COPY-002 (a file still open), MERGE-005
 <!-- id 20261206-1655 -->
@@ -6723,7 +6726,11 @@ to watch:** the screen tests that fail once under load — IMPORT-007, PHONESTAR
 outside download; AFFTAG-006's test now waits for the page's own content, ce661b0), VIEW-002, and **DMARK-016** (sprint
 14): it saw a cloud request while restoring the demo's backup. By construction that can't be the demo (Restore marks the
 library first; relay-client then refuses every write) — it was the own-library half of the same test saving late under
-load; the test should wait for that save to settle before restoring the demo.
+load; the test should wait for that save to settle before restoring the demo. **Done 2027-01-02:** it failed again (the earlier Restore's last
+cloud write, the pointer, landing in the demo's window); the test now waits for that send to end ("Restore pushed to
+relay") first. **And JOB-005** (`test/test_job.py`, "a child still running is ended with its job") failed once on
+2027-01-02 under the full run — a count of (2, 1) where it expected both stopped; passed alone (9/9) and in the rerun;
+tools/job.py untouched for weeks. Watch it.
 
 ## 🧊 Someday
 
